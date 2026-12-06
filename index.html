@@ -181,6 +181,8 @@ input,select,textarea{background:#fffdfd}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)!important;box-shadow:0 0 0 4px rgba(201,0,22,.09)}
 .panel{border:1px solid rgba(20,20,20,.045)}
 
+
+body{background:linear-gradient(180deg,#fff4f5,#f8f8fa 45%)}.hero{background:linear-gradient(125deg,#54000b,#a90016 50%,#e42b40);padding:30px max(22px,calc((100vw - 720px)/2));}.hero:after{box-shadow:0 0 0 30px #ffffff09,0 0 0 60px #ffffff08}.acs-page-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px;background:white;border-radius:18px;margin:0 0 18px;position:sticky;top:8px;z-index:20;box-shadow:var(--shadow)}.acs-page-nav button{border:0;border-radius:12px;padding:13px 5px;background:#fff5f6;color:#a90016;font-weight:800}.acs-page-nav button.active{background:#b90019;color:white}.panel{border-radius:24px;padding:22px 17px}.service{padding:15px;min-height:108px;background:linear-gradient(145deg,#fff,#fff8f9)}.service:before{content:attr(data-icon);display:block;color:#b90019;font-size:23px;margin-bottom:8px}.service.selected:after{content:'✓';position:absolute;right:10px;top:10px;color:#b90019;font-weight:900}.btn-primary{position:relative;overflow:hidden}.btn-primary:after{content:'';position:absolute;inset:-50% auto -50% -40%;width:25%;background:#ffffff28;transform:skewX(-20deg);animation:shine 4s infinite;pointer-events:none}@keyframes shine{0%,65%{left:-40%}90%,100%{left:130%}}.summary{background:#fff;border:1px solid #eed5da;border-top:4px solid #b90019;box-shadow:0 8px 24px #7000100a}.summary-row{border-bottom:1px solid #f3ebed;padding:10px 0}.summary-row strong{white-space:pre-wrap}.summary h3{color:#a90016}.time-grid .small-note{grid-column:1/-1}.loading:before{content:'◌ ';display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 
@@ -209,22 +211,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)!imp
 
   
 <nav class="acs-page-nav" aria-label="เมนูหลัก">
-  <a href="index.html" data-page="booking">＋ จองคิว</a>
-  <a href="edit-booking.html" data-page="manage">✎ แก้ไขการจอง</a>
-</nav>
-<style>
-.tabs{display:none!important}.acs-page-nav{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:17px 0;padding:7px;background:#ffffffed;backdrop-filter:blur(14px);border:1px solid #f1e1e3;border-radius:18px;box-shadow:0 10px 28px #4d001012}
-.acs-page-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:49px;padding:9px 5px;border-radius:13px;border:1px solid #f0d7da;background:#fff;color:#8f0b1b;text-decoration:none;font-size:13px;font-weight:750;box-shadow:0 5px 16px #4d00100a;transition:transform .2s,background .2s}
-.acs-page-nav a:hover{transform:translateY(-2px)}
-.acs-page-nav a.active{background:linear-gradient(120deg,#a90010,#e92335);color:#fff;border-color:transparent;box-shadow:0 8px 20px #c9001628}
-body[data-page="booking"] #manageView,body[data-page="booking"] #statusView,
-body[data-page="manage"] #bookingView,body[data-page="manage"] #statusView,
-body[data-page="status"] #bookingView,body[data-page="status"] #manageView{display:none!important}
-body[data-page="booking"] [data-tab="manage"],body[data-page="booking"] [data-tab="status"],
-body[data-page="manage"] [data-tab="booking"],body[data-page="manage"] [data-tab="status"],
-body[data-page="status"] [data-tab="booking"],body[data-page="status"] [data-tab="manage"]{display:none!important}
-@media(max-width:390px){.acs-page-nav{gap:6px}.acs-page-nav a{font-size:12px;padding:8px 3px}}
-</style>
+<button type="button" data-tab="booking">＋ จองคิว</button><button type="button" data-tab="manage">▤ นัดหมายของฉัน</button></nav>
 
 <section id="bookingView">
     <form id="bookingForm">
@@ -341,7 +328,7 @@ body[data-page="status"] [data-tab="booking"],body[data-page="status"] [data-tab
         <input id="findId" type="hidden" value="">
         <button class="btn btn-primary btn-block" type="submit">ค้นหาการจอง</button>
       </form>
-      <div id="findResult" class="status" aria-live="polite"></div>
+      <div id="findResult" class="status" aria-live="polite"></div><div id="manageDetail" class="summary hidden"></div><button id="openEdit" type="button" class="btn btn-secondary btn-block hidden" style="margin-top:12px">✎ แก้ไขนัดหมาย</button>
     </div>
 
     <form id="editForm" class="hidden">
@@ -415,7 +402,7 @@ body[data-page="status"] [data-tab="booking"],body[data-page="status"] [data-tab
 const LIFF_ID = '2011246207-sX1HgP1s';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwztzUCGN0AUy8bXUzG96o60Prt5hoMhZnght_xrlgC2lWfoEvszod_hYv28G8n9qOtuQ/exec';
 
-const TIME_SLOTS = ['08:30','09:30','10:30','11:30','13:30','14:30','15:30','16:30','17:00'];
+
 const $ = id => document.getElementById(id);
 
 let lineUserId = '';
@@ -507,7 +494,7 @@ function formatDate(date) {
 function summaryHtml(a) {
   const fields = [
     ['เลขที่จอง',a.bookingId],['ลูกค้า',a.customer],
-    ['เบอร์โทร',a.phone],['ทะเบียนรถ',a.plate],
+    ['เบอร์โทร',a.phone],['ทะเบียนรถ',[a.plate,a.province].filter(Boolean).join(' ')],['รถยนต์',[a.brand,a.model].filter(Boolean).join(' ')],
     ['บริการ',a.detail],['วันที่',formatDate(a.date)],
     ['เวลา',a.time],['สถานะ',a.status || 'รอรับรถ']
   ];
@@ -521,6 +508,7 @@ function escapeHtml(v) {
   }[c]));
 }
 function switchTab(tab) {
+  document.body.dataset.page=tab;
   ['booking','manage','status'].forEach(name=>{
     $(name+'View').classList.toggle('hidden',name!==tab);
     const tabButton=document.querySelector(`[data-tab="${name}"]`); if(tabButton) tabButton.classList.toggle('active',name===tab);
@@ -533,7 +521,7 @@ document.querySelectorAll('[data-tab]').forEach(btn=>{
 });
 
 // เปิดมุมมองที่ตรงกับหน้า URL โดยตรง ไม่ให้หน้าแก้ไข/รายละเอียดเป็นหน้าว่าง
-const initialPage = document.body.dataset.page === 'manage' ? 'manage' : (document.body.dataset.page === 'status' ? 'status' : 'booking');
+const initialPage = new URLSearchParams(location.search).get('view')==='manage'?'manage':'booking';
 switchTab(initialPage);
 
 // หน้ารายละเอียดใช้ฟอร์มค้นหารายการเดียวกับหน้าแก้ไข แต่แสดงผลลัพธ์เป็นรายละเอียดเท่านั้น
@@ -547,7 +535,8 @@ if (initialPage === 'status') {
   }
 }
 
-document.querySelectorAll('#serviceList .service').forEach(btn=>{
+document.querySelectorAll('#serviceList .service').forEach((btn,i)=>{
+  btn.dataset.icon=['◉','⚙','❄','◈','◎','✓'][i];
   btn.addEventListener('click',()=>{
     const service = btn.dataset.service;
     if(selectedServices.includes(service)) {
@@ -643,7 +632,7 @@ async function initLine() {
   try {
     await liff.init({liffId:LIFF_ID});
     if(!liff.isLoggedIn()) {
-      console.warn('LIFF ยังไม่ได้เข้าสู่ระบบ LINE; จะไม่สามารถส่งข้อความยืนยันหาลูกค้าได้จนกว่าจะล็อกอิน');
+      liff.login({redirectUri:location.href});
       const note = $('lineStatus');
       if(note) note.textContent = 'หากต้องการรับแจ้งเตือน LINE กรุณาเปิดหน้านี้ผ่าน LINE และเข้าสู่ระบบ';
       return;
@@ -740,9 +729,7 @@ $('bookingForm').addEventListener('submit',async e=>{
     $('bookingSummary').classList.add('hidden');
     $('timeGrid').innerHTML='<p class="small-note">กรุณาเลือกวันที่เพื่อดูเวลาว่าง</p>';
     // ถ้าเปิดผ่าน LINE LIFF ให้กลับไปยังห้องแชทหลังแสดงผลสำเร็จชั่วครู่
-    if (typeof liff !== 'undefined' && liff.isInClient()) {
-      setTimeout(() => { try { liff.closeWindow(); } catch (closeErr) { console.warn('LIFF closeWindow:', closeErr); } }, 2200);
-    }
+    
   } catch(err) {
     globalMessage(err.message,'error');
   } finally {
@@ -757,10 +744,14 @@ $('findForm').addEventListener('submit',async e=>{
   setBusy(button,true,'กำลังค้นหา...');
   hideMessage($('findResult'));
   $('editForm').classList.add('hidden');
+  $('manageDetail').classList.add('hidden'); $('openEdit').classList.add('hidden'); currentAppointment=null;
   try {
     const phone=normalizePhone($('findPhone').value);
     const bookingId=$('findId').value.trim();
-    const result=await api('findAppointment',{phone,bookingId});
+    await lineInitPromise;
+    const idToken=typeof liff!=='undefined' && liff.isLoggedIn()?liff.getIDToken():null;
+    if(!idToken) throw new Error('กรุณาเข้าสู่ระบบ LINE ก่อนค้นหานัดหมาย');
+    const result=await api('findAppointment',{phone,bookingId,idToken});
     if(!result.success || !result.appointment) throw new Error(result.message || 'ไม่พบการจอง');
     currentAppointment=result.appointment;
     if (document.body.dataset.page === 'status') {
@@ -769,10 +760,9 @@ $('findForm').addEventListener('submit',async e=>{
       message($('findResult'),'พบรายการจอง '+(currentAppointment.bookingId||''),'success');
       $('appointmentDetail').scrollIntoView({behavior:'smooth',block:'start'});
     } else {
-      showAppointmentForEdit(currentAppointment);
+      $('manageDetail').innerHTML=summaryHtml(currentAppointment); $('manageDetail').classList.remove('hidden'); $('openEdit').classList.remove('hidden');
       message($('findResult'),'พบรายการจอง '+(currentAppointment.bookingId||''),'success');
-      $('editForm').classList.remove('hidden');
-      $('editForm').scrollIntoView({behavior:'smooth',block:'start'});
+      $('manageDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
     }
   } catch(err) {
     message($('findResult'),err.message,'error');
@@ -781,6 +771,7 @@ $('findForm').addEventListener('submit',async e=>{
   }
 });
 
+$('openEdit').addEventListener('click',()=>{if(!currentAppointment)return;showAppointmentForEdit(currentAppointment);$('editForm').classList.remove('hidden');$('editForm').scrollIntoView({behavior:'smooth',block:'start'});});
 function showAppointmentForEdit(a) {
   $('editBookingId').value=a.bookingId||'';
   $('editCustomer').value=a.customer||'';
@@ -807,6 +798,8 @@ $('editForm').addEventListener('submit',async e=>{
   try {
     const data={
       bookingId:$('editBookingId').value,
+      oldPhone:normalizePhone(currentAppointment.phone),
+      idToken:liff.getIDToken(),
       phone:normalizePhone($('editPhone').value),
       customer:$('editCustomer').value.trim(),
       plate:$('editPlate').value.trim(),
@@ -822,8 +815,8 @@ $('editForm').addEventListener('submit',async e=>{
     const result=await api('updateAppointment',data);
     if(!result.success) throw new Error(result.message || 'แก้ไขนัดหมายไม่สำเร็จ');
     currentAppointment=result.appointment || {...currentAppointment,...data};
-    $('appointmentDetail').innerHTML=summaryHtml(currentAppointment);
-    $('appointmentDetail').classList.remove('hidden');
+    $('manageDetail').innerHTML=summaryHtml(currentAppointment);
+    $('manageDetail').classList.remove('hidden'); $('editForm').classList.add('hidden');
     message($('findResult'),
       'แก้ไขนัดหมายสำเร็จ'+(result.lineSent?' · ส่ง LINE แล้ว':' · บันทึกแล้วแต่ยังส่ง LINE ไม่สำเร็จ: '+(result.lineMessage||'โปรดตรวจสอบการเชื่อมต่อ LINE')),
       result.lineSent ? 'success' : 'warn');
