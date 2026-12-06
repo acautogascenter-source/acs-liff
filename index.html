@@ -193,23 +193,25 @@ body{background:radial-gradient(ellipse at top,#f9e8ec 0,transparent 480px),#f7f
 .panel{border:1px solid #eee5e7;border-radius:23px;padding:22px 17px;box-shadow:var(--shadow);margin-bottom:16px}.section-title{font-size:19px;line-height:1.4;color:#30232a;letter-spacing:-.3px}.section-desc{font-size:13px;color:#776e73;line-height:1.65;margin-bottom:18px}.service-list{gap:10px}.service{min-height:128px;border:1px solid #eadfe2;background:#fff;padding:13px 11px;border-radius:16px}.service:before{display:none}.service-icon{display:grid;place-items:center;width:39px;height:39px;background:#f9edf0;border-radius:12px;color:#a60026;margin-bottom:10px}.service-icon svg{width:24px;height:24px}.service strong{font-size:13px;line-height:1.5}.service small{font-size:11px;color:#777078;line-height:1.45}.service.selected{background:#fff4f6;border-color:#b50024;box-shadow:inset 0 0 0 1px #b50024}.service.selected .service-icon{background:#a60026;color:white}.service.selected:after{background:#a60026;color:white;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px}.field label{color:#47383f;font-size:13px}input,select,textarea{min-height:50px;border-radius:13px;border-color:#e8dfe2;background:#fcfafb;font-size:16px}.time{border-radius:13px;border-color:#e8dce0;padding:12px 4px}.time.selected{background:linear-gradient(140deg,#800a25,#c7002b);box-shadow:0 5px 12px #a6002625}.btn-primary{background:linear-gradient(115deg,#850a25,#c6002b 65%,#e62c43);border-radius:15px;min-height:53px;box-shadow:0 8px 20px #a6002630}.btn-secondary{background:#f9edf0;color:#a60026;border:1px solid #edd7dd}.summary{border-radius:18px;border:1px solid #e9d7dd;border-top:5px solid #a60026;padding:17px;animation:rise .35s ease both}.summary h3{font-size:17px}.summary-row{font-size:13px;align-items:baseline}.summary-row strong{max-width:68%}.success-mark{box-shadow:0 0 0 8px #e9f8ed70}.footer{letter-spacing:.2px;padding:18px 0 10px}.footer strong{letter-spacing:1.5px;color:#8d0a28}.status{border-radius:14px;line-height:1.7}.btn:focus-visible,.service:focus-visible,.time:focus-visible,.acs-page-nav button:focus-visible{outline:3px solid #e6a0af;outline-offset:2px}
 @media(max-width:360px){.wrap{padding-inline:10px}.panel{padding:18px 12px}.service{padding:10px;min-height:125px}.acs-page-nav button{font-size:12px}.brand-name{font-size:12px}.hero{padding-inline:17px}.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:linear-gradient(105deg,#080808 12%,#160509 52%,#a50016);overflow:hidden}.hero:after{display:block;z-index:-1;inset:0 0 0 auto;width:55%;height:100%;border-radius:0;background:linear-gradient(90deg,#100609 0%,transparent 65%),url('acs-car.jpg') center right/cover no-repeat;opacity:.8;box-shadow:none}.hero:before{background:none}.actual-logo{width:135px;max-width:45%;height:auto;mix-blend-mode:screen;object-fit:contain}.brand{gap:12px}.brand-name{color:#fff}.hero-kicker{color:#f4b9bf}.hero h1{color:white}.acs-page-nav button{color:#171717;background:#fff;border:1px solid #eee;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.acs-page-nav button span:first-child{font-size:25px;color:#bd001a}.acs-page-nav button.active{background:linear-gradient(130deg,#ed001d,#79000e);color:#fff}.acs-page-nav button.active span:first-child{color:white}.section-title,.field label,.summary h3,.footer strong,.service strong{color:#171717}.btn-primary{background:linear-gradient(115deg,#e8001d,#85000e)}.footer{border-top:2px solid #b90019;color:#555}.footer strong{letter-spacing:1px}.panel{box-shadow:0 12px 32px #17171712}.status.error{color:#950013}.service-icon{color:#b90019}.hero-bottom{border-top:1px solid #ffffff30;padding-top:12px}.hero h1{max-width:65%}
 </style>
 </head>
 
 <body data-page="booking">
 <header class="hero">
   <div class="brand">
-    <div class="logo">ACS</div>
+    <img class="actual-logo" src="acs-logo.png" alt="ACS ศูนย์บริการรถยนต์ เอซีเอส">
     <div>
       <div class="brand-name">ACS SERVICE CENTER</div>
       <div class="brand-sub">AUTOMOTIVE SERVICE & CARE</div>
     </div>
   </div>
-  <div class="hero-kicker">YOUR CAR. OUR CARE.</div><h1>นัดหมาย<br>เข้ารับบริการ</h1><svg class="car-art" aria-hidden="true" viewBox="0 0 360 150" fill="none"><path d="M8 103l18-15 48-12 40-38q14-12 39-12h70q28 0 45 19l29 31 39 13 15 20v16h-30m-47 0H100m-49 0H12v-22M75 76h217M116 40l-25 35m68-35v35m65-35 35 35M22 99h37m253 0h29" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="76" cy="124" r="24" stroke="currentColor" stroke-width="2"/><circle cx="297" cy="124" r="24" stroke="currentColor" stroke-width="2"/><circle cx="76" cy="124" r="13" stroke="currentColor"/><circle cx="297" cy="124" r="13" stroke="currentColor"/></svg>
+  <div class="hero-kicker">YOUR CAR. OUR CARE.</div><h1>นัดหมาย<br>เข้ารับบริการ</h1>
   <p>เลือกบริการ วัน และเวลาที่สะดวกได้ในไม่กี่ขั้นตอน</p>
   <div class="hero-bottom">
     <span class="pill">✦ มาตรฐานงานบริการ</span>
-    <span class="pill">◷ 08:30–17:30 น.</span>
+    <span class="pill">◷ เลือกเวลานัดหมาย</span>
     <span class="pill">♥ ดูแลทุกคัน</span>
   </div>
 </header>
@@ -531,7 +533,7 @@ document.querySelectorAll('[data-tab]').forEach(btn=>{
 });
 
 // เปิดมุมมองที่ตรงกับหน้า URL โดยตรง ไม่ให้หน้าแก้ไข/รายละเอียดเป็นหน้าว่าง
-const initialPage = new URLSearchParams(location.search).get('view')==='manage'?'manage':'booking';
+const initialPage = /(?:[?&]view=manage)/.test(location.search+' '+decodeURIComponent(new URLSearchParams(location.search).get('liff.state')||''))?'manage':'booking';
 switchTab(initialPage);
 
 // หน้ารายละเอียดใช้ฟอร์มค้นหารายการเดียวกับหน้าแก้ไข แต่แสดงผลลัพธ์เป็นรายละเอียดเท่านั้น
