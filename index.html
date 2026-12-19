@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="th">
-<head>
+<head><meta name="referrer" content="no-referrer">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#c90016" name="theme-color"/>
@@ -405,6 +405,37 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbwztzUCGN0AUy8bXUzG96o6
 
 
 const $ = id => document.getElementById(id);
+/** ACS booking token bridge, before LIFF init. */
+function readMemberBookingToken(){
+ try{
+  const q=new URLSearchParams(location.search),state=q.get('liff.state')||'';
+  let token=q.get('acs_member')||'';
+  if(!token&&state){const i=state.indexOf('?');const s=new URLSearchParams(i>=0?state.slice(i+1):state.replace(/^\?/,'').replace(/^\//,''));token=s.get('acs_member')||'';}
+  if(/^[a-f0-9]{64}$/.test(token)){try{sessionStorage.setItem('acs_member_booking360',token)}catch(_){}return token;}
+  if(q.has('liff.state')||q.has('code')||q.has('state')){try{return sessionStorage.getItem('acs_member_booking360')||''}catch(_){}}
+  try{sessionStorage.removeItem('acs_member_booking360')}catch(_){}
+ }catch(_){}
+ return '';
+}
+let memberBookingToken=readMemberBookingToken();
+function clearMemberBookingToken(){
+ memberBookingToken='';try{sessionStorage.removeItem('acs_member_booking360');const u=new URL(location.href);u.searchParams.delete('acs_member');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}
+}
+function memberBookingNote(){
+ const el=document.createElement('div');el.id='memberBookingNote';el.style.cssText='margin:12px 0;padding:14px;border:1px solid #d4a84e;border-radius:14px;background:linear-gradient(120deg,#37151a,#181717);color:#ffe0a0;font-weight:600;font-size:14px';
+ el.textContent='ACS MEMBER · มีสิทธิ์รับโบนัสจองคิว เมื่อข้อมูลสมาชิกตรงและระบบตรวจสอบสำเร็จ';
+ if(memberBookingToken){$('bookingForm').prepend(el)}
+}
+function memberBookingSuccess(result){
+ if(!memberBookingToken&&!result.memberBooking)return;
+ clearMemberBookingToken();
+ const el=document.createElement('div');el.className='summary-row';el.style.cssText='background:#fff2cd;padding:14px;margin:10px 0;border-radius:10px;color:#573207;display:block';
+ const strong=document.createElement('strong');strong.textContent=result.memberBooking?'ACS MEMBER · บันทึกรหัสสิทธิ์โบนัสแล้ว':'จองสำเร็จ แต่ยังไม่ได้ยืนยันสิทธิ์โบนัส';const msg=document.createElement('p');msg.textContent=result.memberBooking?'ระบบจะตรวจสอบและปรับคะแนนอัตโนมัติ โดยปกติภายในประมาณ 1 นาที (จำกัด 1 ครั้ง/วัน)':'โปรดแจ้งพนักงานด้วยเลขที่จอง ไม่ต้องจองซ้ำ';
+ const link=document.createElement('a');link.href='https://acsmemberpoint.netlify.app/?openExternalBrowser=1';link.className='btn btn-primary btn-block';link.textContent='กลับ ACS MEMBER ตรวจคะแนน';link.style.display='block';link.style.textAlign='center';el.append(strong,msg,link);$('successDetails').append(el);
+ $('memberBookingNote')?.remove();
+}
+
+memberBookingNote();
 
 let lineUserId = '';
 let selectedServices = [];
@@ -717,6 +748,7 @@ $('bookingForm').addEventListener('submit',async e=>{
     if(!lineUserId) {
       console.warn('ไม่พบ LINE User ID; ระบบอาจบันทึกการจองได้แต่ส่งข้อความยืนยันถึงลูกค้าไม่ได้');
     }
+    if(memberBookingToken)data.memberBookingToken=memberBookingToken;
     const result=await api('createAppointment',data);
     if(!result.success) throw new Error(result.message || 'จองคิวไม่สำเร็จ');
     const a=result.appointment || {...data,bookingId:result.bookingId,status:'รอรับรถ'};
@@ -726,6 +758,7 @@ $('bookingForm').addEventListener('submit',async e=>{
     $('statusView').classList.add('hidden');
     $('successView').classList.remove('hidden');
     $('successDetails').innerHTML=summaryHtml(a);
+    memberBookingSuccess(result);
     $('lineStatus').textContent=result.lineSent
       ? 'ส่งข้อความยืนยันทาง LINE สำเร็จ'
       : 'บันทึกการจองแล้ว แต่ LINE ยังไม่ยืนยันการส่ง'+(result.lineMessage?' · '+result.lineMessage:' · ตรวจสอบ LIFF User ID และ Channel Access Token')+
